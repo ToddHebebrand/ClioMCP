@@ -34,6 +34,14 @@ export class ClioClient {
     this.fetchFn = deps.fetchFn ?? fetch;
   }
 
+  get apiBase(): string { return this.hosts.api; }
+
+  async accessToken(): Promise<string> {
+    const t = await this.store.load();
+    if (!t) throw new ClioError("auth-expired", "No stored Clio tokens — run `clio-mcp login`.");
+    return t.accessToken;
+  }
+
   private buildUrl(path: string, query?: RequestOpts["query"]): string {
     const url = new URL(this.hosts.api + path);
     if (query) {
