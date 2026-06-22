@@ -5,7 +5,8 @@ import crypto from "node:crypto";
 const PROCESS_SALT = crypto.randomBytes(16);
 
 function canonical(target: unknown): string {
-  return JSON.stringify(target, Object.keys(target as object).sort());
+  if (target === null || typeof target !== "object") return JSON.stringify(target);
+  return JSON.stringify(target, Object.keys(target).sort());
 }
 
 export function makeConfirmToken(action: string, target: unknown): string {
@@ -14,6 +15,8 @@ export function makeConfirmToken(action: string, target: unknown): string {
 
 export function verifyConfirmToken(action: string, target: unknown, token: string): boolean {
   const expected = makeConfirmToken(action, target);
-  if (token.length !== expected.length) return false;
-  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(token));
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(token, "utf8");
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
 }

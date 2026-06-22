@@ -25,6 +25,10 @@ describe("confirm tokens", () => {
   it("rejects a garbage token", () => {
     expect(verifyConfirmToken("delete_document", { id: "9" }, "garbage")).toBe(false);
   });
+  it("verifies regardless of target key order", () => {
+    const t = makeConfirmToken("move_document", { document: "9", to_folder: "3" });
+    expect(verifyConfirmToken("move_document", { to_folder: "3", document: "9" }, t)).toBe(true);
+  });
 });
 
 describe("guardAction", () => {
