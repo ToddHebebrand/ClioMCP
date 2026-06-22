@@ -49,11 +49,7 @@ export function registerDocumentReadTools(server: McpServer, ctx: ServerContext)
         const meta = (await ctx.client.request("GET", `/documents/${args.id}`, {
           query: { fields: "id,name,content_type,latest_document_version{id}" },
         })) as DocResp;
-        const resp = await ctx.client.rawFetch(`${ctx.client.apiBase}/documents/${args.id}/download`, {
-          method: "GET",
-          headers: { Authorization: `Bearer ${await ctx.client.accessToken()}` },
-          redirect: "follow",
-        });
+        const resp = await ctx.client.request<Response>("GET", `/documents/${args.id}/download`, { rawResponse: true });
         const bytes = Buffer.from(await resp.arrayBuffer());
         await ensureHome();
         const safeName = meta.data.name.replace(/[^\w.\-]+/g, "_");

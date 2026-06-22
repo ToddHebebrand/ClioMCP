@@ -28,10 +28,9 @@ describe("document read tools", () => {
 
   it("downloads document bytes to the sandbox dir and returns the path", async () => {
     const client = {
-      request: vi.fn().mockResolvedValue({ data: { id: 9, name: "note.txt", content_type: "text/plain", latest_document_version: { id: 3 } } }),
-      rawFetch: vi.fn().mockResolvedValue(new Response("hello world", { status: 200 })),
-      apiBase: "https://app.clio.com/api/v4",
-      accessToken: vi.fn().mockResolvedValue("at"),
+      request: vi.fn()
+        .mockResolvedValueOnce({ data: { id: 9, name: "note.txt", content_type: "text/plain", latest_document_version: { id: 3 } } })
+        .mockResolvedValueOnce(new Response("hello world", { status: 200 })),
     };
     const tools = harness(client);
     const out = await tools["clio_download_document"]({ id: 9 });
