@@ -15,8 +15,6 @@ async function main() {
     return;
   }
   if (cmd === "serve") {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore — server.ts is created in Task 17; dynamic import is intentional
     const { serve } = await import("./server.js");
     await serve();
     return;
