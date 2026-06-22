@@ -35,7 +35,7 @@ export async function uploadDocument(
   // Step 2: PUT bytes straight to S3 with the exact headers Clio specified.
   const headers: Record<string, string> = { "Content-Type": params.contentType ?? "application/octet-stream" };
   for (const h of version.put_headers ?? []) headers[h.name] = h.value;
-  const putResp = await client.rawFetch(version.put_url, { method: "PUT", headers, body: params.bytes });
+  const putResp = await client.rawFetch(version.put_url, { method: "PUT", headers, body: new Uint8Array(params.bytes) });
   if (!putResp.ok) {
     throw new ClioError("partial-upload", `Upload to storage failed (HTTP ${putResp.status}). Orphaned draft id=${docId} — retry or delete it.`);
   }
