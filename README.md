@@ -2,7 +2,16 @@
 
 A standalone, firm-controlled MCP server that drives Clio matters and documents from Claude Desktop.
 
-## Setup
+## Install (one-click, recommended)
+
+1. Download **`ClioMCP.mcpb`**.
+2. In Claude Desktop: Settings → Extensions → **Install Extension…** → pick the file.
+3. Enter your Clio **OAuth Client ID** and **Client Secret** (region defaults to `us`) in the form. Secrets are stored in your OS keychain.
+4. Just ask Claude to use Clio — e.g. *"find my open matters."* The first request opens Clio's consent page in your browser; approve it and the request completes. No terminal, no separate login.
+
+> First-time auth: if approval takes more than ~55s, Claude will say "approve in your browser, then ask again" — the connection finishes in the background and your next request works.
+
+## Manual setup (dev / headless)
 
 1. Register **one** OAuth app in your firm's Clio developer account (US region). Note the client key and secret. Set the redirect URI to `http://127.0.0.1:9991/callback` (loopback login) — and additionally Clio's `oauth/approval` page if you use `--manual`.
 2. Create `~/.clio-mcp/config.json`:

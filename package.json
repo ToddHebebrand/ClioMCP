@@ -11,18 +11,19 @@
     "start": "node --import tsx src/cli.ts serve",
     "login": "node --import tsx src/cli.ts login",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "mcpb:pack": "npm run build && npx @anthropic-ai/mcpb pack"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
-    "zod": "^3.23.8",
-    "tsx": "^4.19.0"
+    "zod": "^3.23.8"
   },
   "optionalDependencies": {
     "keytar": "^7.9.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
+    "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
   }

@@ -1,0 +1,35 @@
+{
+  "manifest_version": "0.2",
+  "name": "clio-mcp",
+  "display_name": "Clio MCP",
+  "version": "0.1.0",
+  "description": "Drive Clio matters and documents from Claude in plain language. Every action is logged; moves, deletes, and overwrites require confirmation.",
+  "author": { "name": "LanternOps", "url": "https://lanternops.io" },
+  "icon": "assets/clio-mcp-icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/cli.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/cli.js", "serve"],
+      "env": {
+        "CLIO_REGION": "${user_config.region}",
+        "CLIO_CLIENT_ID": "${user_config.client_id}",
+        "CLIO_CLIENT_SECRET": "${user_config.client_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "region": { "type": "string", "title": "Clio region", "description": "us, eu, ca, or au", "default": "us", "required": false },
+    "client_id": { "type": "string", "title": "Clio OAuth Client ID", "description": "The client key from your Clio developer application", "required": true },
+    "client_secret": { "type": "string", "title": "Clio OAuth Client Secret", "description": "The client secret from your Clio developer application", "sensitive": true, "required": true }
+  },
+  "tools": [
+    { "name": "clio_find_matters" }, { "name": "clio_get_matter" }, { "name": "clio_create_matter" },
+    { "name": "clio_update_matter" }, { "name": "clio_add_matter_note" }, { "name": "clio_create_task" },
+    { "name": "clio_find_contacts" }, { "name": "clio_get_contact" }, { "name": "clio_create_contact" },
+    { "name": "clio_browse" }, { "name": "clio_get_document" }, { "name": "clio_download_document" },
+    { "name": "clio_create_folder" }, { "name": "clio_upload_document" }, { "name": "clio_update_document" },
+    { "name": "clio_move_document" }, { "name": "clio_delete_document" }, { "name": "clio_delete_folder" }
+  ]
+}

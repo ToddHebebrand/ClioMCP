@@ -1,0 +1,16 @@
+src/
+test/
+docs/
+.git/
+.github/
+*.log
+vitest.config.ts
+tsconfig.json
+assets/*.svg
+node_modules/.bin/
+node_modules/keytar/
+node_modules/tsx/
+node_modules/typescript/
+node_modules/vitest/
+node_modules/@types/
+node_modules/@vitest/
