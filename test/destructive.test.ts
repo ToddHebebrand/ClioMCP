@@ -42,4 +42,12 @@ describe("destructive tools", () => {
     expect(JSON.parse(out.content[0].text).needsConfirmation).toBe(true);
     expect(client.request).not.toHaveBeenCalled();
   });
+
+  it("update_document with neither name nor new version errors after confirm (no phantom success)", async () => {
+    const client = { request: vi.fn() };
+    const { tools } = harness(client);
+    const first = JSON.parse((await tools["clio_update_document"]({ id: 9 })).content[0].text);
+    await expect(tools["clio_update_document"]({ id: 9, confirm_token: first.confirmToken })).rejects.toThrow(/name|new_version/);
+    expect(client.request).not.toHaveBeenCalled();
+  });
 });

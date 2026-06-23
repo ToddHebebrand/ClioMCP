@@ -39,4 +39,10 @@ describe("calendar tools", () => {
     expect(JSON.parse(out.content[0].text).needsConfirmation).toBe(true);
     expect(client.request).not.toHaveBeenCalled();
   });
+  it("update_calendar_entry rejects an empty update without calling the API", async () => {
+    const client = { request: vi.fn() };
+    const t = harness(client);
+    await expect(t["clio_update_calendar_entry"]({ id: 8 })).rejects.toThrow(/at least one field/);
+    expect(client.request).not.toHaveBeenCalled();
+  });
 });

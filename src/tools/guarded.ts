@@ -1,4 +1,5 @@
 import type { ServerContext } from "../context.js";
+import type { ActionName } from "../governance/seam.js";
 import { text, authPendingResult } from "./audited.js";
 import { runWithAuth, AuthPendingError } from "../auth/ensure-auth.js";
 import { guardAction } from "../governance/guard-action.js";
@@ -13,7 +14,7 @@ export function stringifyTargets(target: Record<string, unknown>): Record<string
 export async function guarded(
   ctx: ServerContext,
   tool: string,
-  action: string,
+  action: ActionName,
   target: Record<string, unknown>,
   confirmToken: string | undefined,
   exec: () => Promise<unknown>,

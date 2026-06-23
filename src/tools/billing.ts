@@ -109,18 +109,18 @@ export function registerBillingTools(server: McpServer, ctx: ServerContext): voi
     "Update a time/expense entry (e.g. fix hours, note, or date).",
     { id: z.number(), date: z.string().optional(), quantity: z.number().optional(), price: z.number().optional(), note: z.string().optional() },
     async (args) =>
-      audited(ctx, "clio_update_activity", { activity: String(args.id) }, () =>
-        ctx.client.request("PATCH", `/activities/${args.id}`, {
-          body: {
-            data: {
-              ...(args.date ? { date: args.date } : {}),
-              ...(args.quantity !== undefined ? { quantity: args.quantity } : {}),
-              ...(args.price !== undefined ? { price: args.price } : {}),
-              ...(args.note !== undefined ? { note: args.note } : {}),
-            },
-          },
-        }),
-      ),
+      audited(ctx, "clio_update_activity", { activity: String(args.id) }, () => {
+        const data = {
+          ...(args.date ? { date: args.date } : {}),
+          ...(args.quantity !== undefined ? { quantity: args.quantity } : {}),
+          ...(args.price !== undefined ? { price: args.price } : {}),
+          ...(args.note !== undefined ? { note: args.note } : {}),
+        };
+        if (Object.keys(data).length === 0) {
+          throw new Error("clio_update_activity requires at least one field to change (date, quantity, price, or note).");
+        }
+        return ctx.client.request("PATCH", `/activities/${args.id}`, { body: { data } });
+      }),
   );
 
   server.tool(

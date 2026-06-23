@@ -1,4 +1,4 @@
-import type { GovernanceSeam } from "./seam.js";
+import type { ActionName, GovernanceSeam } from "./seam.js";
 import { makeConfirmToken, verifyConfirmToken } from "./destructive-guard.js";
 
 export interface GuardResult {
@@ -14,7 +14,7 @@ export interface GuardResult {
 
 export async function guardAction(
   seam: GovernanceSeam,
-  action: string,
+  action: ActionName,
   target: Record<string, unknown>,
   confirmToken?: string,
 ): Promise<GuardResult> {

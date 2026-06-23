@@ -51,6 +51,9 @@ export function registerDestructiveTools(server: McpServer, ctx: ServerContext):
         { document: args.id, ...(args.name ? { rename_to: args.name } : {}), ...(args.new_version_path ? { new_version: args.new_version_path } : {}) },
         args.confirm_token,
         async () => {
+          if (!args.name && !args.new_version_path) {
+            throw new Error("clio_update_document requires `name` (rename) or `new_version_path` (upload a new version).");
+          }
           if (args.new_version_path) {
             const bytes = await fs.readFile(args.new_version_path);
             // New version: re-run the upload state machine targeting the existing document name.
