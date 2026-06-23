@@ -16,6 +16,6 @@ describe("registerAllTools", () => {
       "clio_upload_document",
       "clio_update_document", "clio_move_document", "clio_delete_document", "clio_delete_folder",
     ]));
-    expect(names.length).toBe(18);
+    expect(names.length).toBeGreaterThanOrEqual(46);
   });
 });

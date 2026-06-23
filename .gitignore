@@ -7,3 +7,6 @@ dist
 # baked manifest holds the Clio client secret — never commit
 /manifest.json
 *.mcpb.zip
+
+# SDD scratch (progress ledger, task briefs)
+.superpowers/

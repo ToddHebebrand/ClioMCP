@@ -13,6 +13,8 @@ export const DESTRUCTIVE_ACTIONS: ReadonlySet<string> = new Set([
   "move_document",
   "delete_document",
   "delete_folder",
+  "delete_activity",
+  "delete_calendar_entry",
 ]);
 
 // Phase 1: allow everything; flag destructive actions for the two-step confirm guard.
