@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2c5e"/>
+      <stop offset="0.55" stop-color="#1c1c3d"/>
+      <stop offset="1" stop-color="#121226"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fcd34d" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3cf"/>
+      <stop offset="0.45" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#e08a1e"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d9b4"/>
+      <stop offset="1" stop-color="#c79a5e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background badge -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="6" y="6" width="500" height="500" rx="112" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- glow halo behind lantern -->
+  <circle cx="256" cy="262" r="190" fill="url(#halo)"/>
+
+  <!-- handle -->
+  <path d="M214 158 Q256 104 298 158" fill="none" stroke="url(#brass)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="256" cy="120" r="11" fill="none" stroke="url(#brass)" stroke-width="9"/>
+
+  <!-- top cap -->
+  <path d="M232 160 L280 160 L298 192 L214 192 Z" fill="url(#brass)" stroke="#9c7740" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- glass body -->
+  <rect x="206" y="194" width="100" height="150" rx="26" fill="url(#glass)"/>
+  <!-- lantern frame over glass -->
+  <rect x="206" y="194" width="100" height="150" rx="26" fill="none" stroke="url(#brass)" stroke-width="11"/>
+  <line x1="256" y1="200" x2="256" y2="338" stroke="#b9883f" stroke-opacity="0.7" stroke-width="7"/>
+  <line x1="212" y1="269" x2="300" y2="269" stroke="#b9883f" stroke-opacity="0.7" stroke-width="7"/>
+
+  <!-- inner flame highlight -->
+  <path d="M256 232 C242 250 244 270 256 286 C268 270 270 250 256 232 Z" fill="#fff7e0" fill-opacity="0.9"/>
+
+  <!-- base -->
+  <path d="M198 344 L314 344 L298 380 L214 380 Z" fill="url(#brass)" stroke="#9c7740" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="240" y="380" width="32" height="16" rx="5" fill="url(#brass)"/>
+</svg>

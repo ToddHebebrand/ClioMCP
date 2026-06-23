@@ -169,7 +169,7 @@ Injectable `platform` + `spawn` for tests. `cli.ts` and `login-session.ts` both 
 ## 6. Part 3 — MCPB packaging
 
 - **`manifest.json`** generated via the `mcpb` CLI (`mcpb init`), then customized:
-  - `name` `clio-mcp`, `display_name` "Delegant MCP", `version`, `description`, `author` (LanternOps, https://lanternops.io), `icon` (the lantern PNG).
+  - `name` `clio-mcp`, `display_name` "Clio MCP", `version`, `description`, `author` (LanternOps, https://lanternops.io), `icon` (the lantern PNG). (The Claude Desktop extension name "Clio MCP" is independent of the Clio OAuth app's own name "Delegant MCP".)
   - `server.type: "node"`, `server.entry_point: "dist/cli.js"`, `server.mcp_config`:
     - `command: "node"`, `args: ["${__dirname}/dist/cli.js", "serve"]`
     - `env: { CLIO_REGION: "${user_config.region}", CLIO_CLIENT_ID: "${user_config.client_id}", CLIO_CLIENT_SECRET: "${user_config.client_secret}" }`
