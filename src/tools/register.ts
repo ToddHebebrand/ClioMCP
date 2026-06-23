@@ -1,15 +1,9 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ServerContext } from "../context.js";
-import { registerMatterTools } from "./matters.js";
-import { registerContactTools } from "./contacts.js";
-import { registerDocumentReadTools } from "./documents.js";
-import { registerUploadTool } from "./upload.js";
-import { registerDestructiveTools } from "./destructive.js";
+import { TOOLSETS, selectedToolsets } from "./toolsets.js";
 
 export function registerAllTools(server: McpServer, ctx: ServerContext): void {
-  registerMatterTools(server, ctx);
-  registerContactTools(server, ctx);
-  registerDocumentReadTools(server, ctx);
-  registerUploadTool(server, ctx);
-  registerDestructiveTools(server, ctx);
+  const active = selectedToolsets(process.env.CLIO_TOOLSETS);
+  for (const name of active) TOOLSETS[name](server, ctx);
+  process.stderr.write(`clio-mcp toolsets active: ${active.join(", ")}\n`);
 }
