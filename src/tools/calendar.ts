@@ -64,7 +64,7 @@ export function registerCalendarTools(server: McpServer, ctx: ServerContext): vo
               summary: args.summary,
               start_at: args.start_at,
               end_at: args.end_at,
-              all_day: args.all_day || false,
+              all_day: args.all_day ?? false,
               ...(args.matter_id ? { matter: { id: args.matter_id } } : {}),
               ...(args.location ? { location: args.location } : {}),
               ...(args.description ? { description: args.description } : {}),

@@ -21,7 +21,7 @@ try {
 const region = process.env.CLIO_REGION ?? file.region ?? "us";
 const clientId = process.env.CLIO_CLIENT_ID ?? file.clientId;
 const clientSecret = process.env.CLIO_CLIENT_SECRET ?? file.clientSecret;
-const toolsets = process.env.CLIO_TOOLSETS ?? "all";
+const toolsets = process.env.CLIO_TOOLSETS ?? file.toolsets ?? "all";
 
 if (!clientId || !clientSecret) {
   console.error(

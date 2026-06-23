@@ -26,4 +26,12 @@ describe("custom field tools", () => {
       body: { data: { custom_field_values: [{ custom_field: { id: 11 }, value: "Open" }] } },
     }));
   });
+  it("set_custom_field_values PATCHes the contact with custom_field_values", async () => {
+    const client = { request: vi.fn().mockResolvedValue({ data: { id: 5 } }) };
+    const t = harness(client);
+    await t["clio_set_custom_field_values"]({ parent_type: "Contact", parent_id: 5, values: [{ custom_field_id: 11, value: "X" }] });
+    expect(client.request).toHaveBeenCalledWith("PATCH", "/contacts/5", expect.objectContaining({
+      body: { data: { custom_field_values: [{ custom_field: { id: 11 }, value: "X" }] } },
+    }));
+  });
 });
