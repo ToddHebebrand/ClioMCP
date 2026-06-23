@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ServerContext } from "../context.js";
-import { text } from "./audited.js";
+import { text, authPendingResult } from "./audited.js";
+import { runWithAuth, AuthPendingError } from "../auth/ensure-auth.js";
 import { guardAction } from "../governance/guard-action.js";
 import { uploadDocument } from "../clio/upload.js";
 
@@ -22,10 +23,14 @@ async function guarded(
     return text(gate.preview);
   }
   try {
-    const result = await exec();
+    const result = await runWithAuth(exec);
     await ctx.audit({ tool, targets: stringifyTargets(target), status: "ok" });
     return text(result);
   } catch (err) {
+    if (err instanceof AuthPendingError) {
+      await ctx.audit({ tool, targets: stringifyTargets(target), status: "error", error: "auth-pending" });
+      return authPendingResult(err.authorizeUrl);
+    }
     await ctx.audit({ tool, targets: stringifyTargets(target), status: "error", error: (err as Error).message });
     throw err;
   }
