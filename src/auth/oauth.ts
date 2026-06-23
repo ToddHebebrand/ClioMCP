@@ -1,4 +1,3 @@
-import http from "node:http";
 import crypto from "node:crypto";
 import readline from "node:readline/promises";
 import type { ClioConfig, ClioHosts } from "../config.js";
@@ -79,34 +78,6 @@ export async function exchangeCode(deps: {
   });
   if (!resp.ok) throw new ClioError("auth-expired", `Authorization code exchange failed (HTTP ${resp.status}).`, resp.status);
   return tokensFromResponse((await resp.json()) as { access_token: string; refresh_token: string; expires_in: number });
-}
-
-// Loopback login: spin up a throwaway listener, open the browser, capture ?code.
-export async function runLoopbackLogin(openBrowser: (url: string) => void): Promise<StoredTokens> {
-  const config = await loadConfig();
-  const hosts = hostsFor(config.region);
-  const port = 9991;
-  const redirectUri = `http://127.0.0.1:${port}/callback`;
-  const state = crypto.randomBytes(8).toString("hex");
-
-  const code = await new Promise<string>((resolve, reject) => {
-    const server = http.createServer((req, res) => {
-      const url = new URL(req.url ?? "/", redirectUri);
-      if (url.pathname !== "/callback") { res.writeHead(404).end(); return; }
-      const got = url.searchParams.get("code");
-      const gotState = url.searchParams.get("state");
-      res.writeHead(200, { "Content-Type": "text/html" }).end("<h2>Clio MCP authorized. You can close this tab.</h2>");
-      server.close();
-      if (!got || gotState !== state) reject(new Error("OAuth callback missing code or state mismatch."));
-      else resolve(got);
-    });
-    server.listen(port, "127.0.0.1", () => openBrowser(buildAuthorizeUrl({ config, hosts, redirectUri, state })));
-    server.on("error", reject);
-  });
-
-  const tokens = await exchangeCode({ code, redirectUri, config, hosts, fetchFn: fetch });
-  await createTokenStore().save(tokens);
-  return tokens;
 }
 
 // Manual login: print the URL, user pastes the code (Clio oauth/approval redirect).
