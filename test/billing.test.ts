@@ -52,4 +52,18 @@ describe("billing tools", () => {
     expect(JSON.parse(out.content[0].text).needsConfirmation).toBe(true);
     expect(client.request).not.toHaveBeenCalled();
   });
+  it("update_activity PATCHes changed fields, preserving quantity:0", async () => {
+    const client = { request: vi.fn().mockResolvedValue({ data: { id: 7 } }) };
+    const t = harness(client);
+    await t["clio_update_activity"]({ id: 7, quantity: 0, note: "fix" });
+    expect(client.request).toHaveBeenCalledWith("PATCH", "/activities/7", expect.objectContaining({
+      body: { data: { quantity: 0, note: "fix" } },
+    }));
+  });
+  it("update_activity rejects an empty update without calling the API", async () => {
+    const client = { request: vi.fn() };
+    const t = harness(client);
+    await expect(t["clio_update_activity"]({ id: 7 })).rejects.toThrow(/at least one field/);
+    expect(client.request).not.toHaveBeenCalled();
+  });
 });

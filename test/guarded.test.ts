@@ -23,4 +23,16 @@ describe("guarded helper", () => {
     expect(DESTRUCTIVE_ACTIONS.has("delete_activity")).toBe(true);
     expect(DESTRUCTIVE_ACTIONS.has("delete_calendar_entry")).toBe(true);
   });
+  it("DESTRUCTIVE_ACTIONS is exactly the known closed set (single source for ActionName)", () => {
+    expect([...DESTRUCTIVE_ACTIONS].sort()).toEqual(
+      [
+        "delete_activity",
+        "delete_calendar_entry",
+        "delete_document",
+        "delete_folder",
+        "move_document",
+        "update_document",
+      ].sort(),
+    );
+  });
 });

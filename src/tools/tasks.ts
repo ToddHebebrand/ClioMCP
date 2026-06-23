@@ -48,19 +48,19 @@ export function registerTaskTools(server: McpServer, ctx: ServerContext): void {
     "Update a task (rename, reschedule, reassign, change priority/description).",
     { id: z.number(), name: z.string().optional(), due_at: z.string().optional(), description: z.string().optional(), priority: z.enum(["Low", "Normal", "High"]).optional(), assignee_id: z.number().optional() },
     async (args) =>
-      audited(ctx, "clio_update_task", { task: String(args.id) }, () =>
-        ctx.client.request("PATCH", `/tasks/${args.id}`, {
-          body: {
-            data: {
-              ...(args.name ? { name: args.name } : {}),
-              ...(args.due_at ? { due_at: args.due_at } : {}),
-              ...(args.description !== undefined ? { description: args.description } : {}),
-              ...(args.priority ? { priority: args.priority } : {}),
-              ...(args.assignee_id ? { assignee: { id: args.assignee_id } } : {}),
-            },
-          },
-        }),
-      ),
+      audited(ctx, "clio_update_task", { task: String(args.id) }, () => {
+        const data = {
+          ...(args.name ? { name: args.name } : {}),
+          ...(args.due_at ? { due_at: args.due_at } : {}),
+          ...(args.description !== undefined ? { description: args.description } : {}),
+          ...(args.priority ? { priority: args.priority } : {}),
+          ...(args.assignee_id ? { assignee: { id: args.assignee_id } } : {}),
+        };
+        if (Object.keys(data).length === 0) {
+          throw new Error("clio_update_task requires at least one field to change (name, due_at, description, priority, or assignee_id).");
+        }
+        return ctx.client.request("PATCH", `/tasks/${args.id}`, { body: { data } });
+      }),
   );
 
   server.tool(

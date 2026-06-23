@@ -79,19 +79,19 @@ export function registerCalendarTools(server: McpServer, ctx: ServerContext): vo
     "Update a calendar entry (reschedule, rename, relocate).",
     { id: z.number(), summary: z.string().optional(), start_at: z.string().optional(), end_at: z.string().optional(), location: z.string().optional(), description: z.string().optional() },
     async (args) =>
-      audited(ctx, "clio_update_calendar_entry", { entry: String(args.id) }, () =>
-        ctx.client.request("PATCH", `/calendar_entries/${args.id}`, {
-          body: {
-            data: {
-              ...(args.summary ? { summary: args.summary } : {}),
-              ...(args.start_at ? { start_at: args.start_at } : {}),
-              ...(args.end_at ? { end_at: args.end_at } : {}),
-              ...(args.location !== undefined ? { location: args.location } : {}),
-              ...(args.description !== undefined ? { description: args.description } : {}),
-            },
-          },
-        }),
-      ),
+      audited(ctx, "clio_update_calendar_entry", { entry: String(args.id) }, () => {
+        const data = {
+          ...(args.summary ? { summary: args.summary } : {}),
+          ...(args.start_at ? { start_at: args.start_at } : {}),
+          ...(args.end_at ? { end_at: args.end_at } : {}),
+          ...(args.location !== undefined ? { location: args.location } : {}),
+          ...(args.description !== undefined ? { description: args.description } : {}),
+        };
+        if (Object.keys(data).length === 0) {
+          throw new Error("clio_update_calendar_entry requires at least one field to change (summary, start_at, end_at, location, or description).");
+        }
+        return ctx.client.request("PATCH", `/calendar_entries/${args.id}`, { body: { data } });
+      }),
   );
 
   server.tool(

@@ -28,4 +28,10 @@ describe("task tools", () => {
     await t["clio_complete_task"]({ id: 7 });
     expect(client.request).toHaveBeenCalledWith("PATCH", "/tasks/7", expect.objectContaining({ body: { data: { status: "complete" } } }));
   });
+  it("update_task rejects an empty update without calling the API", async () => {
+    const client = { request: vi.fn() };
+    const t = harness(client);
+    await expect(t["clio_update_task"]({ id: 7 })).rejects.toThrow(/at least one field/);
+    expect(client.request).not.toHaveBeenCalled();
+  });
 });
