@@ -15,14 +15,16 @@
       "env": {
         "CLIO_REGION": "${user_config.region}",
         "CLIO_CLIENT_ID": "${user_config.client_id}",
-        "CLIO_CLIENT_SECRET": "${user_config.client_secret}"
+        "CLIO_CLIENT_SECRET": "${user_config.client_secret}",
+        "CLIO_TOOLSETS": "${user_config.toolsets}"
       }
     }
   },
   "user_config": {
     "region": { "type": "string", "title": "Clio region", "description": "us, eu, ca, or au", "default": "us", "required": false },
     "client_id": { "type": "string", "title": "Clio OAuth Client ID", "description": "The client key from your Clio developer application", "required": true },
-    "client_secret": { "type": "string", "title": "Clio OAuth Client Secret", "description": "The client secret from your Clio developer application", "sensitive": true, "required": true }
+    "client_secret": { "type": "string", "title": "Clio OAuth Client Secret", "description": "The client secret from your Clio developer application", "sensitive": true, "required": true },
+    "toolsets": { "type": "string", "title": "Tool sets", "description": "Comma list: core,billing,calendar,tasks,comms,fields,lookups — or 'all'", "default": "all", "required": false }
   },
   "tools": [
     { "name": "clio_find_matters" }, { "name": "clio_get_matter" }, { "name": "clio_create_matter" },

@@ -21,6 +21,7 @@ try {
 const region = process.env.CLIO_REGION ?? file.region ?? "us";
 const clientId = process.env.CLIO_CLIENT_ID ?? file.clientId;
 const clientSecret = process.env.CLIO_CLIENT_SECRET ?? file.clientSecret;
+const toolsets = process.env.CLIO_TOOLSETS ?? "all";
 
 if (!clientId || !clientSecret) {
   console.error(
@@ -34,8 +35,9 @@ template.server.mcp_config.env = {
   CLIO_REGION: region,
   CLIO_CLIENT_ID: clientId,
   CLIO_CLIENT_SECRET: clientSecret,
+  CLIO_TOOLSETS: toolsets,
 };
 delete template.user_config;
 
 fs.writeFileSync(path.join(root, "manifest.json"), JSON.stringify(template, null, 2) + "\n");
-console.error(`bake-manifest: wrote manifest.json (region=${region}, keys baked, user_config removed).`);
+console.error(`bake-manifest: wrote manifest.json (region=${region}, toolsets=${toolsets}, keys baked, user_config removed).`);
