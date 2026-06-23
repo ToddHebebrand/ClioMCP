@@ -6,3 +6,4 @@ dist
 
 # baked manifest holds the Clio client secret — never commit
 /manifest.json
+*.mcpb.zip

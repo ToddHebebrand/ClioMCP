@@ -12,7 +12,8 @@
     "login": "node --import tsx src/cli.ts login",
     "test": "vitest run",
     "test:watch": "vitest",
-    "mcpb:pack": "npm run build && npx @anthropic-ai/mcpb@2.1.2 pack"
+    "mcpb:bake": "node scripts/bake-manifest.mjs",
+    "mcpb:pack": "npm run mcpb:bake && npm run build && npx @anthropic-ai/mcpb@2.1.2 pack"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",

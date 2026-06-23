@@ -14,3 +14,7 @@ node_modules/typescript/
 node_modules/vitest/
 node_modules/@types/
 node_modules/@vitest/
+
+# never bundle prior build artifacts into the bundle
+*.mcpb
+*.mcpb.zip
