@@ -16,6 +16,8 @@ export interface ClioHosts {
   approval: string;
 }
 
+const REGIONS: readonly Region[] = ["us", "eu", "ca", "au"];
+
 const HOST_ROOTS: Record<Region, string> = {
   us: "https://app.clio.com",
   eu: "https://eu.app.clio.com",
@@ -35,16 +37,20 @@ export function hostsFor(region: Region): ClioHosts {
 }
 
 export async function loadConfig(): Promise<ClioConfig> {
-  const file = homePath("config.json");
-  let raw: string;
+  // File is best-effort: env alone must suffice (the MCPB path sets no file).
+  let file: Partial<ClioConfig> = {};
   try {
-    raw = await fs.readFile(file, "utf8");
+    file = JSON.parse(await fs.readFile(homePath("config.json"), "utf8")) as Partial<ClioConfig>;
   } catch {
-    throw new Error(`config.json not found at ${file}. Run \`clio-mcp login\` after creating it.`);
+    /* no file — rely on env */
   }
-  const parsed = JSON.parse(raw) as Partial<ClioConfig>;
-  const region = (parsed.region ?? "us") as Region;
-  if (!parsed.clientId) throw new Error("config.json missing clientId (Clio OAuth app key).");
-  if (!parsed.clientSecret) throw new Error("config.json missing clientSecret (Clio OAuth app secret).");
-  return { region, clientId: parsed.clientId, clientSecret: parsed.clientSecret };
+  const region = (process.env.CLIO_REGION ?? file.region ?? "us") as Region;
+  if (!REGIONS.includes(region)) {
+    throw new Error(`Unknown Clio region "${region}" (expected one of ${REGIONS.join(", ")}).`);
+  }
+  const clientId = process.env.CLIO_CLIENT_ID ?? file.clientId;
+  const clientSecret = process.env.CLIO_CLIENT_SECRET ?? file.clientSecret;
+  if (!clientId) throw new Error("Missing Clio Client ID — set the CLIO_CLIENT_ID env var or clientId in ~/.clio-mcp/config.json.");
+  if (!clientSecret) throw new Error("Missing Clio Client Secret — set the CLIO_CLIENT_SECRET env var or clientSecret in ~/.clio-mcp/config.json.");
+  return { region, clientId, clientSecret };
 }

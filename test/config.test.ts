@@ -11,6 +11,9 @@ describe("config", () => {
   });
   afterEach(async () => {
     delete process.env.CLIO_MCP_HOME;
+    delete process.env.CLIO_REGION;
+    delete process.env.CLIO_CLIENT_ID;
+    delete process.env.CLIO_CLIENT_SECRET;
     await fs.rm(HOME, { recursive: true, force: true });
   });
 
@@ -31,12 +34,29 @@ describe("config", () => {
     expect(cfg).toEqual({ region: "us", clientId: "abc", clientSecret: "xyz" });
   });
 
-  it("throws a clear error when config is missing", async () => {
-    await expect(loadConfig()).rejects.toThrow(/config\.json not found/i);
+  it("reads credentials from env when no file exists", async () => {
+    process.env.CLIO_CLIENT_ID = "env-id";
+    process.env.CLIO_CLIENT_SECRET = "env-secret";
+    const cfg = await loadConfig();
+    expect(cfg).toEqual({ region: "us", clientId: "env-id", clientSecret: "env-secret" });
+    delete process.env.CLIO_CLIENT_ID; delete process.env.CLIO_CLIENT_SECRET;
   });
 
-  it("throws when clientId/clientSecret are missing", async () => {
-    await fs.writeFile(`${HOME}/config.json`, JSON.stringify({ region: "us" }));
+  it("env overrides the file per-field", async () => {
+    await fs.writeFile(`${HOME}/config.json`, JSON.stringify({ region: "us", clientId: "file-id", clientSecret: "file-secret" }));
+    process.env.CLIO_CLIENT_ID = "env-id";
+    const cfg = await loadConfig();
+    expect(cfg.clientId).toBe("env-id");
+    expect(cfg.clientSecret).toBe("file-secret");
+    delete process.env.CLIO_CLIENT_ID;
+  });
+
+  it("throws when client id is missing from both env and file", async () => {
     await expect(loadConfig()).rejects.toThrow(/clientId/i);
+  });
+
+  it("throws on an unknown region", async () => {
+    await fs.writeFile(`${HOME}/config.json`, JSON.stringify({ region: "uk", clientId: "a", clientSecret: "b" }));
+    await expect(loadConfig()).rejects.toThrow(/region/i);
   });
 });
