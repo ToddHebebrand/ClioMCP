@@ -18,3 +18,7 @@ node_modules/@vitest/
 # never bundle prior build artifacts into the bundle
 *.mcpb
 *.mcpb.zip
+
+# SDD session scratch — review-package diffs are named `<base>..<head>.diff`,
+# whose literal `..` trips the .mcpb path-traversal safety check on install.
+.superpowers/

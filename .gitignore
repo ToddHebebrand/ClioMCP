@@ -8,5 +8,12 @@ dist
 /manifest.json
 *.mcpb.zip
 
+# credential material — never commit, even if copied into the tree
+.clio-mcp/
+config.json
+credentials.enc
+master.key
+*.bak-old-app
+
 # SDD scratch (progress ledger, task briefs)
 .superpowers/
